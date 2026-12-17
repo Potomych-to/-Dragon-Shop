@@ -1,259 +1,42 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Белый дракон — чайная и кофейня в Москве</title>
-<meta name="description" content="Чайная и кофейня «Белый дракон» в Москве: пуэр, улуны, авторские напитки, акции и бонусная программа.">
-<style>
-:root{
-  --green:#16352b; --green2:#244a3c; --beige:#f3ead8; --sand:#e4d5b7;
-  --brown:#6b4226; --ink:#1d1a16; --gold:#c79a3b;
-  --font:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --serif:Georgia,"Times New Roman",serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{font-family:var(--font);color:var(--ink);background:var(--beige);line-height:1.6}
-img,svg{max-width:100%;display:block}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.wrap{width:min(1100px,92%);margin-inline:auto}
-section{padding:72px 0}
-h1,h2,h3{font-family:var(--serif);line-height:1.2}
-h2{font-size:clamp(1.7rem,4vw,2.4rem);color:var(--green);margin-bottom:28px}
-
-/* меню */
-header{position:sticky;top:0;z-index:20;background:var(--green);color:var(--beige)}
-nav{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.2rem;text-decoration:none}
-.brand svg{width:34px;height:34px}
-nav ul{display:flex;gap:6px;list-style:none}
-nav ul a{display:block;padding:8px 14px;border-radius:6px;text-decoration:none}
-nav ul a:hover{background:var(--green2)}
-
-/* hero */
-.hero{background:var(--green);color:var(--beige);padding:64px 0 80px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(2.2rem,6vw,4rem);margin-bottom:18px}
-.hero p{max-width:46ch;color:var(--sand);margin-bottom:28px;font-size:1.1rem}
-.btn{display:inline-block;background:var(--gold);color:var(--ink);border:0;padding:14px 28px;border-radius:999px;font:600 1rem var(--font);text-decoration:none;cursor:pointer}
-.btn:hover{background:#d8ac4d}
-.hero-photo{border-radius:200px 200px 16px 16px;overflow:hidden;border:6px solid var(--gold);aspect-ratio:4/5;background:var(--green2)}
-.hero-photo img{width:100%;height:100%;object-fit:cover}
-
-/* о нас */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.about p+p{margin-top:14px}
-.facts{list-style:none;border-left:4px solid var(--gold);padding-left:20px;display:grid;gap:14px}
-.facts li{font-size:1.05rem}
-.facts b{font-family:var(--serif);color:var(--brown)}
-
-/* меню напитков */
-.menu{background:var(--sand)}
-.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.item{background:var(--beige);border-radius:14px;padding:22px;border-top:5px solid var(--brown)}
-.item h3{font-size:1.2rem;color:var(--green);margin-bottom:6px}
-.item p{font-size:.95rem;margin-bottom:10px}
-.price{font-weight:700;color:var(--brown)}
-
-/* галерея */
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.gallery figure{border-radius:12px;overflow:hidden;background:var(--green2);position:relative}
-.gallery figure:first-child{grid-column:span 2}
-.gallery img{width:100%;height:100%;min-height:220px;object-fit:cover}
-.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:.9rem}
-
-/* акции */
-.promo{background:var(--green);color:var(--beige)}
-.promo h2{color:var(--beige)}
-.promo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.promo article{border:1px solid var(--gold);border-radius:14px;padding:24px}
-.promo h3{color:var(--gold);margin-bottom:8px}
-
-/* форма */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-form{display:grid;gap:14px}
-label{font-weight:600;font-size:.95rem}
-input,textarea{width:100%;padding:12px 14px;border:2px solid var(--sand);border-radius:8px;background:#fff;font:1rem var(--font);margin-top:4px}
-input:focus,textarea:focus{border-color:var(--green2);outline:none}
-.err{color:#a02020;font-size:.88rem;min-height:1.2em}
-.ok{color:var(--green2);font-weight:600}
-.info p{margin-bottom:10px}
-
-/* футер */
-footer{background:var(--ink);color:var(--sand);padding:36px 0}
-.foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
-.foot a{text-decoration:none}
-.foot a:hover{color:var(--gold)}
-.social{display:flex;gap:12px}
-.social a{width:42px;height:42px;border-radius:50%;border:1px solid var(--sand);display:grid;place-items:center}
-.social svg{width:20px;height:20px;fill:currentColor}
-
-@media (max-width:768px){
-  nav{flex-direction:column;padding:8px 0}
-  nav ul{flex-wrap:wrap;justify-content:center}
-  .hero .wrap,.about,.contact-grid,.promo-grid{grid-template-columns:1fr}
-  .menu-grid{grid-template-columns:1fr 1fr}
-  .gallery{grid-template-columns:1fr 1fr}
-  section{padding:52px 0}
-  .hero-photo{max-width:340px;margin-inline:auto}
-}
-@media (max-width:480px){
-  .menu-grid,.gallery{grid-template-columns:1fr}
-  .gallery figure:first-child{grid-column:auto}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Чайная лавка «Лавка дракона»</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-  <nav class="wrap" aria-label="Основное меню">
-    <a class="brand" href="#home">
-      <!-- адаптивная SVG-графика: дракон-логотип -->
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#c79a3b"/><path d="M14 40c6-2 8-8 6-14 6 4 10 2 12-4 2 6 8 8 14 6-2 6 0 10 4 14-8-2-12 2-14 8-2-6-8-10-22-10z" fill="#16352b"/><circle cx="41" cy="26" r="2" fill="#f3ead8"/></svg>
-      Белый дракон
-    </a>
-    <ul>
-      <li><a href="#home">Главная</a></li>
-      <li><a href="#about">О нас</a></li>
-      <li><a href="#menu">Меню</a></li>
-      <li><a href="#gallery">Галерея</a></li>
-      <li><a href="#contacts">Контакты</a></li>
-    </ul>
-  </nav>
-</header>
+  <header>
+    <nav>
+      <a href="#glavnaya">Главная</a>
+      <a href="#o-lavke">О лавке</a>
+      <a href="#galereya">Галерея</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+  </header>
 
-<main>
-<section class="hero" id="home">
-  <div class="wrap">
-    <div>
-      <h1>Даже дракон заварил бы этот чай</h1>
-      <p>Чайная и кофейня в центре Москвы. Мы сами подбираем листья у проверенных поставщиков, завариваем по церемонии и не торопим: садитесь, греться и разговаривать.</p>
-      <a class="btn" href="#contacts">Забронировать столик</a>
-    </div>
-    <div class="hero-photo">
-      <!-- ЗАМЕНИТЬ: оригинальное фото заведения (images/hero.jpg) -->
-      <img src="images/hero.jpg" alt="Интерьер чайной «Белый дракон»" width="800" height="1000" onerror="this.onerror=null;this.src=ph('Ваше фото',800,1000)">
-    </div>
-  </div>
-</section>
+  <section id="glavnaya">
+    <h1>Чайная лавка «Лавка дракона»</h1>
+    <p>Мы подбираем чай так, как дракон стережёт своё золото: неторопливо и с характером. В лавке — тридцать два сорта из шести провинций Китая, Индии и с Цейлона: от утреннего зелёного «Драконьего колодца» до вечернего пуэра, который пахнет тёплой землёй и кедровой смолой. Каждую неделю завариваем один сорт для гостей и рассказываем, как его не испортить водой.</p>
+    <img alt="Витрина чайной лавки с чайниками и банками" width="600" id="01a283cf-0392-7372-900e-cee92aebbafe">
+    <svg class="icon" viewBox="0 0 100 100" role="img" aria-label="Дракон">
+      <path d="M20 50 Q10 30 30 20 T50 50 T70 20 T90 50" fill="none" stroke="#2f6b3a" stroke-width="3"/>
+      <circle cx="55" cy="45" r="4" fill="#2f6b3a"/>
+    </svg>
+  </section>
 
-<section id="about">
-  <div class="wrap">
-    <h2>О нас</h2>
-    <div class="about">
-      <div>
-        <p>«Белый дракон» — небольшая чайная на десять столиков. Мы открылись, потому что хотели места, где чай не прячется за пакетиком и сиропом, а заваривается так, как задумал мастер.</p>
-        <p>Кофе здесь тоже есть: обжарка от московской ростерии, вариации на эспрессо и фильтр. Выпечку печёт наш повар по утрам, поэтому к вечеру она заканчивается, и это нормально.</p>
-      </div>
-      <ul class="facts">
-        <li><b>12 сортов</b> чая в постоянном меню и 3 сезонных</li>
-        <li><b>Гайвань и чайник</b> — подадим так, как удобно вам</li>
-        <li><b>Работаем ежедневно</b> с 9:00 до 22:00</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  <section id="o-lavke">
+    <h2>О лавке</h2>
+    <p>Лавка открылась в 2021 году в старом доме на тихой улице — там, где раньше держали драконье пламя, а теперь греют воду для гунфу-ча. Хозяин — чайный мастер в третьем поколении; он сам ездит на фабрики в Фудин и Мэнхай, пробует партии перед закупкой и отбирает только те, что выдерживают три заварки без горечи. У нас нет склада на сто позиций — только то, что пьём сами.</p>
+  </section>
 
-<section class="menu" id="menu">
-  <div class="wrap">
-    <h2>Меню</h2>
-    <div class="menu-grid">
-      <div class="item"><h3>Пуэр «Бодрость дракона»</h3><p>Шу пуэр пятилетней выдержки, глубокий вкус с нотами какао.</p><span class="price">390 ₽</span></div>
-      <div class="item"><h3>Те Гуань Инь</h3><p>Светлый улун с цветочным ароматом, заваривается до семи раз.</p><span class="price">420 ₽</span></div>
-      <div class="item"><h3>Белый чай Бай Му Дань</h3><p>Мягкий, медовый, почти без горечи. Для спокойного вечера.</p><span class="price">450 ₽</span></div>
-      <div class="item"><h3>Масала-чай</h3><p>Чёрный чай на молоке со специями: кардамон, имбирь, корица.</p><span class="price">310 ₽</span></div>
-      <div class="item"><h3>Флэт уайт</h3><p>Двойной эспрессо и бархатное молоко.</p><span class="price">260 ₽</span></div>
-      <div class="item"><h3>Мёд с облепихой</h3><p>Горячий травяной напиток без кофеина.</p><span class="price">290 ₽</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="gallery">
-  <div class="wrap">
+  <section id="galereya">
     <h2>Галерея</h2>
-    <div class="gallery">
-      <!-- ЗАМЕНИТЬ на свои фото: images/g1.jpg ... g4.jpg -->
-      <figure><img src="images/g1.jpg" alt="Чайная церемония" loading="lazy" onerror="this.onerror=null;this.src=ph('Чайная церемония',900,500)"><figcaption>Чайная церемония</figcaption></figure>
-      <figure><img src="images/g2.jpg" alt="Пуэр в гайвани" loading="lazy" onerror="this.onerror=null;this.src=ph('Пуэр',500,500)"><figcaption>Пуэр в гайвани</figcaption></figure>
-      <figure><img src="images/g3.jpg" alt="Утренняя выпечка" loading="lazy" onerror="this.onerror=null;this.src=ph('Выпечка',500,500)"><figcaption>Утренняя выпечка</figcaption></figure>
-      <figure><img src="images/g4.jpg" alt="Зал чайной" loading="lazy" onerror="this.onerror=null;this.src=ph('Наш зал',500,500)"><figcaption>Наш зал</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="promo" id="promo">
-  <div class="wrap">
-    <h2>Акции и бонусы</h2>
-    <div class="promo-grid">
-      <article><h3>Чай с собой со скидкой 15%</h3><p>Будние дни до 12:00. Принесёте свою кружку — ещё 20 ₽ в копилку.</p></article>
-      <article><h3>Карта «Дракон»</h3><p>Каждый десятый напиток — в подарок. Карту оформим на кассе за минуту, приложение не нужно.</p></article>
-    </div>
-  </div>
-</section>
-
-<section id="contacts">
-  <div class="wrap contact-grid">
-    <div class="info">
-      <h2>Контакты</h2>
-      <p>г. Москва, ул. Покровка, д. 12 (адрес для примера, замените на свой)</p>
-      <p>Ежедневно 9:00–22:00</p>
-      <p>Телефон: <a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
-      <p>Почта: <a href="mailto:example@mail.ru">example@mail.ru</a></p>
-    </div>
-    <form id="form" novalidate>
-      <h2 style="margin-bottom:0">Напишите нам</h2>
-      <div><label for="name">Имя</label><input id="name" name="name" type="text" autocomplete="name"><div class="err" id="e-name"></div></div>
-      <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><div class="err" id="e-email"></div></div>
-      <div><label for="msg">Сообщение</label><textarea id="msg" name="msg" rows="4"></textarea><div class="err" id="e-msg"></div></div>
-      <button class="btn" type="submit">Отправить</button>
-      <div class="ok" id="ok" role="status"></div>
-    </form>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <div>
-      <p>© 2026 «Белый дракон». Все права защищены.</p>
-      <p><a href="tel:+79991234567">+7 (999) 123-45-67</a> · <a href="mailto:example@mail.ru">example@mail.ru</a></p>
-    </div>
-    <div class="social">
-      <a href="https://vk.com/" aria-label="ВКонтакте" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12.8 18C6.8 18 3.3 13.9 3.2 7h3c.1 5 2.3 7.1 4.1 7.6V7h2.8v4.3c1.7-.2 3.5-2.1 4.1-4.3h2.8c-.5 2.7-2.400 4.600-3.700 5.400 1.300.6 3.500 2.300 4.300 5.600h-3.100c-.7-2.100-2.300-3.700-4.400-3.900V18z"/></svg></a>
-      <a href="https://t.me/" aria-label="Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.500 3.500 2.700 10.800c-1 .4-1 1.200-.2 1.400l4.800 1.500 1.800 5.700c.2.600.4.800.9.800.4 0 .6-.2.900-.5l2.300-2.200 4.700 3.500c.9.500 1.500.2 1.700-.8L22.900 5c.3-1.300-.5-1.900-1.400-1.500zM8.500 13l9.700-6.100c.5-.3.900-.1.500.2L10.700 14l-.3 3.500L8.500 13z"/></svg></a>
-    </div>
-  </div>
-</footer>
-
-<script>
-// заглушка-картинка (SVG data URI), пока нет своих фото
-function ph(text,w,h){
-  var s='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="100%" height="100%" fill="#244a3c"/><circle cx="'+w/2+'" cy="'+h*0.4+'" r="'+Math.min(w,h)*0.12+'" fill="#c79a3b"/><text x="50%" y="'+h*0.72+'" fill="#f3ead8" font-family="Georgia,serif" font-size="'+Math.max(20,w/20)+'" text-anchor="middle">'+text+'</text></svg>';
-  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
-}
-
-// плавная прокрутка (на случай старых браузеров)
-document.querySelectorAll('nav a[href^="#"]').forEach(function(a){
-  a.addEventListener('click',function(e){
-    var t=document.querySelector(a.getAttribute('href'));
-    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',a.getAttribute('href'));}
-  });
-});
-
-// валидация формы
-document.getElementById('form').addEventListener('submit',function(e){
-  e.preventDefault();
-  var n=this.name.value.trim(),m=this.email.value.trim(),t=this.msg.value.trim(),ok=true;
-  document.getElementById('e-name').textContent=n?'':'Введите имя';
-  document.getElementById('e-email').textContent=m.indexOf('@')>0&&m.indexOf('@')<m.length-1?'':'Email должен содержать символ @';
-  document.getElementById('e-msg').textContent=t?'':'Напишите сообщение';
-  ok=n&&m.indexOf('@')>0&&m.indexOf('@')<m.length-1&&t;
-  document.getElementById('ok').textContent=ok?'Спасибо! Мы ответим в ближайшее время.':'';
-  if(ok)this.reset();
-});
-</script>
-</body>
-</html>
+    <div class="grid">
+      <img alt="Зелёный чай Лунцзин" id="01a283cf-0803-7025-9068-9ea959399caa">
+      <img alt="Пуэр в блинах" id="01a283cf-090b-7a65-9b21-234d47b9d797">
+      <img alt="Гунфу-ча на чайном столике" id="01a283cf-0989-7486-b774-b048ac3b93f9">
+      <img alt="Чайник исинская глина" id="01a283cf-0c88-7e91-9ccd-ab5e9db89fe9">
+      
